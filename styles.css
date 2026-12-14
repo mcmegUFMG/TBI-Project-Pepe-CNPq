@@ -649,6 +649,10 @@ html[data-theme="light"] .hero-logo-lockup .text-gradient {
   border-radius: 0px;
 }
 
+.flag-label-short {
+  display: none;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2194,22 +2198,32 @@ html[data-theme="light"] .footer-link {
   }
 
   .flags-row {
-    flex-wrap: wrap;
-    gap: 5px;
+    flex-wrap: nowrap;
+    gap: 4px;
     width: 100%;
   }
 
   .flag-chip {
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-width: 0;
     justify-content: center;
-    font-size: clamp(0.62rem, 2.5vw, 0.74rem);
-    padding: 5px 8px;
-    gap: 5px;
+    font-size: clamp(0.56rem, 2.4vw, 0.72rem);
+    padding: 5px 3px;
+    gap: 4px;
     white-space: nowrap;
   }
 
+  .flag-label-full {
+    display: none;
+  }
+
+  .flag-label-short {
+    display: inline;
+    letter-spacing: 0.02em;
+  }
+
   .flag-chip img {
-    width: 15px;
+    width: 14px;
     height: 10px;
     flex-shrink: 0;
   }

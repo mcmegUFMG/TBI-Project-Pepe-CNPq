@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261214d" />
+  <link rel="stylesheet" href="styles.css?v=20261214e" />
 </head>
 <body>
   <!-- Background atmospheric grid -->
@@ -114,29 +114,35 @@
             <div class="countries-strip">
               <span class="strip-label" data-i18n="hero.countriesLabel">Países participantes:</span>
               <div class="flags-row">
-                <button class="flag-chip" data-jump-country="AR" title="Argentina">
+                <button class="flag-chip" data-jump-country="AR" title="Argentina" aria-label="Argentina">
                   <img src="imagens/Bandeiras-site/Flag_of_Argentina.svg.webp" alt="Bandeira da Argentina" />
-                  <span>Argentina</span>
+                  <span class="flag-label-full">Argentina</span>
+                  <span class="flag-label-short" aria-hidden="true">ARG</span>
                 </button>
-                <button class="flag-chip" data-jump-country="BO" title="Bolívia">
+                <button class="flag-chip" data-jump-country="BO" title="Bolívia" aria-label="Bolívia">
                   <img src="imagens/Bandeiras-site/Flag_of_Bolivia_(state).svg.webp" alt="Bandeira da Bolívia" />
-                  <span data-i18n="countries.BO">Bolívia</span>
+                  <span class="flag-label-full" data-i18n="countries.BO">Bolívia</span>
+                  <span class="flag-label-short" aria-hidden="true">BOL</span>
                 </button>
-                <button class="flag-chip" data-jump-country="BR" title="Brasil">
+                <button class="flag-chip" data-jump-country="BR" title="Brasil" aria-label="Brasil">
                   <img src="imagens/Bandeiras-site/Flag_of_Brazil.svg" alt="Bandeira do Brasil" />
-                  <span>Brasil</span>
+                  <span class="flag-label-full">Brasil</span>
+                  <span class="flag-label-short" aria-hidden="true">BRA</span>
                 </button>
-                <button class="flag-chip" data-jump-country="CL" title="Chile">
+                <button class="flag-chip" data-jump-country="CL" title="Chile" aria-label="Chile">
                   <img src="imagens/Bandeiras-site/Flag_of_Chile.svg.webp" alt="Bandeira do Chile" />
-                  <span>Chile</span>
+                  <span class="flag-label-full">Chile</span>
+                  <span class="flag-label-short" aria-hidden="true">CHL</span>
                 </button>
-                <button class="flag-chip" data-jump-country="MX" title="México">
+                <button class="flag-chip" data-jump-country="MX" title="México" aria-label="México">
                   <img src="imagens/Bandeiras-site/Flag_of_Mexico.svg.webp" alt="Bandeira do México" />
-                  <span>México</span>
+                  <span class="flag-label-full">México</span>
+                  <span class="flag-label-short" aria-hidden="true">MEX</span>
                 </button>
-                <button class="flag-chip" data-jump-country="PE" title="Peru">
+                <button class="flag-chip" data-jump-country="PE" title="Peru" aria-label="Peru">
                   <img src="imagens/Bandeiras-site/Flag_of_Peru_(1884–1950).svg.webp" alt="Bandeira do Peru" />
-                  <span data-i18n="countries.PE">Peru</span>
+                  <span class="flag-label-full" data-i18n="countries.PE">Peru</span>
+                  <span class="flag-label-short" aria-hidden="true">PER</span>
                 </button>
               </div>
             </div>
