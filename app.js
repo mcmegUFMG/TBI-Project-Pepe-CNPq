@@ -514,6 +514,44 @@
     });
   }
 
+  // ------------------------------------------------------------------------
+  // Footer Visitors Widget (Flag Counter)
+  // ------------------------------------------------------------------------
+  const visitorsToggleBtn = document.getElementById("visitors-toggle-btn");
+  const visitorsMinBtn = document.getElementById("visitors-minimize-btn");
+  const visitorsPopover = document.getElementById("visitors-popover");
+  const visitorsWidget = document.getElementById("visitors-widget");
+
+  function setVisitorsOpen(open) {
+    if (!visitorsPopover || !visitorsToggleBtn) return;
+    visitorsPopover.classList.toggle("is-open", open);
+    visitorsPopover.setAttribute("aria-hidden", String(!open));
+    visitorsToggleBtn.setAttribute("aria-expanded", String(open));
+  }
+
+  if (visitorsToggleBtn && visitorsPopover) {
+    visitorsToggleBtn.addEventListener("click", () => {
+      const next = !visitorsPopover.classList.contains("is-open");
+      setVisitorsOpen(next);
+    });
+  }
+
+  if (visitorsMinBtn) {
+    visitorsMinBtn.addEventListener("click", () => setVisitorsOpen(false));
+  }
+
+  document.addEventListener("click", (e) => {
+    if (visitorsWidget && visitorsPopover?.classList.contains("is-open") && !visitorsWidget.contains(e.target)) {
+      setVisitorsOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && visitorsPopover?.classList.contains("is-open")) {
+      setVisitorsOpen(false);
+    }
+  });
+
   // Initialize
   updateCountryCounts();
   applyTheme("dark");

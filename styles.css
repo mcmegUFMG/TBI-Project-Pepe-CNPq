@@ -1857,9 +1857,137 @@ html[data-theme="light"] .footer-project-info p {
   gap: 8px;
 }
 
+.footer-flags-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
 .footer-flags {
   display: flex;
   gap: 8px;
+}
+
+.visitors-widget {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.visitors-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.visitors-pill-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #cbd5e1;
+}
+
+.visitors-pill-btn:hover,
+.visitors-pill-btn[aria-expanded="true"] {
+  border-color: #38bdf8;
+  background: #131f38;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+}
+
+.visitors-popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  min-width: 250px;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: #0b1324;
+  color: #e2e8f0;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.visitors-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.visitors-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.visitors-popover-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #e2e8f0;
+}
+
+.visitors-min-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #111c33;
+  color: #e2e8f0;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.visitors-min-btn:hover {
+  border-color: #38bdf8;
+  background: #172542;
+}
+
+.visitors-popover-body {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+  background: #0f172a;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.visitors-popover-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
 }
 
 .footer-flags img {
@@ -2141,6 +2269,10 @@ html[data-theme="light"] .footer-link {
     gap: 14px;
   }
 
+  .footer-flags-stack {
+    gap: 6px;
+  }
+
   .footer-flags {
     gap: 6px;
   }
@@ -2148,6 +2280,23 @@ html[data-theme="light"] .footer-link {
   .footer-flags img {
     width: 22px;
     height: 15px;
+  }
+
+  .visitors-pill-btn {
+    padding: 4px 11px;
+    font-size: 0.72rem;
+  }
+
+  .visitors-popover {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    bottom: 84px;
+    transform: translate(-50%, 6px);
+  }
+
+  .visitors-popover.is-open {
+    transform: translate(-50%, 0);
   }
 
   .footer-mcmeg-logo {
