@@ -11,6 +11,7 @@
 
   const COUNTRY_META = {
     AR: { name: "Argentina", flag: "imagens/Bandeiras-site/Flag_of_Argentina.svg.webp" },
+    BO: { name: "Bolívia", flag: "imagens/Bandeiras-site/Flag_of_Bolivia_(state).svg.webp" },
     BR: { name: "Brasil", flag: "imagens/Bandeiras-site/Flag_of_Brazil.svg" },
     CL: { name: "Chile", flag: "imagens/Bandeiras-site/Flag_of_Chile.svg.webp" },
     MX: { name: "México", flag: "imagens/Bandeiras-site/Flag_of_Mexico.svg.webp" },
@@ -78,6 +79,26 @@
         pt: "Medições dosimétricas e protocolos clínicos de TBI",
         es: "Mediciones dosimétricas y protocolos clínicos de TBI",
         en: "Dosimetric measurements and clinical TBI protocols"
+      },
+      equipment: "A definir (via cadastro base)",
+      url: ""
+    },
+    {
+      id: "bo-inst-1",
+      country: "BO",
+      name: "Instituição Participante — Bolívia (Exemplo)",
+      city: "La Paz (a definir)",
+      lead: "Pesquisador(a) Responsável (a preencher)",
+      role: {
+        pt: "Centro Participante",
+        es: "Centro Participante",
+        en: "Partner Center"
+      },
+      isCoordinator: false,
+      focus: {
+        pt: "Física médica hospitalar, dosimetria clínica e protocolos de TBI",
+        es: "Física médica hospitalaria, dosimetría clínica y protocolos de TBI",
+        en: "Clinical medical physics, clinical dosimetry, and TBI protocols"
       },
       equipment: "A definir (via cadastro base)",
       url: ""
@@ -269,8 +290,14 @@
   // ------------------------------------------------------------------------
   // Institutions Directory & Country Filter
   // ------------------------------------------------------------------------
+  function getCountryLabel(code) {
+    const key = `countries.${code}`;
+    const translated = t(key);
+    return translated !== key ? translated : (COUNTRY_META[code]?.name || code);
+  }
+
   function updateCountryCounts() {
-    const counts = { ALL: INSTITUTIONS.length, AR: 0, BR: 0, CL: 0, MX: 0, PE: 0 };
+    const counts = { ALL: INSTITUTIONS.length, AR: 0, BO: 0, BR: 0, CL: 0, MX: 0, PE: 0 };
     INSTITUTIONS.forEach((item) => {
       if (counts[item.country] !== undefined) counts[item.country] += 1;
     });
@@ -309,7 +336,7 @@
     institutionsGrid.innerHTML = filtered
       .map((inst) => {
         const meta = COUNTRY_META[inst.country];
-        const countryLabel = inst.country === "PE" ? t("countries.PE") : meta.name;
+        const countryLabel = getCountryLabel(inst.country);
         const roleText = inst.role[state.lang] || inst.role.pt;
         const focusText = inst.focus[state.lang] || inst.focus.pt;
         const linkHtml = inst.url
@@ -363,7 +390,7 @@
   // Sync country -> DDI calling code in Base form
   const baseCountrySelect = document.getElementById("base-country");
   const basePhoneCodeSelect = document.getElementById("base-phone-code");
-  const DDI_MAP = { AR: "+54", BR: "+55", CL: "+56", MX: "+52", PE: "+51" };
+  const DDI_MAP = { AR: "+54", BO: "+591", BR: "+55", CL: "+56", MX: "+52", PE: "+51" };
   if (baseCountrySelect && basePhoneCodeSelect) {
     baseCountrySelect.addEventListener("change", () => {
       const ddi = DDI_MAP[baseCountrySelect.value];

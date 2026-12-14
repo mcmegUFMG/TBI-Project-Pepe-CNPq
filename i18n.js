@@ -18,6 +18,7 @@ window.I18N_DICTIONARY = {
     "hero.ctaCollect": "Cadastro do Centro",
     "hero.ctaMoreInfo": "Info do Projeto (MCMEG)",
 
+    "countries.BO": "Bolívia",
     "countries.PE": "Peru",
 
     "viewer.hudTitle": "Z-ANATOMY · PHANTOM 3D",
@@ -53,7 +54,7 @@ window.I18N_DICTIONARY = {
     "overview.title": "Cooperação Científica em Dosimetria e Modelagem",
     "overview.subtitle": "Estrutura pensada para articular grupos de física médica, radioterapia e simulação Monte Carlo na América Latina.",
     "overview.card1Title": "Rede Multinacional",
-    "overview.card1Desc": "Integração de instituições da Argentina, Brasil, Chile, México e Peru sob a Chamada MCTI/CNPq Nº 02/2026 (Faixa A — Redes Temáticas Consolidadas).",
+    "overview.card1Desc": "Integração de instituições da Argentina, Bolívia, Brasil, Chile, México e Peru sob a Chamada MCTI/CNPq Nº 02/2026 (Faixa A — Redes Temáticas Consolidadas).",
     "overview.card2Title": "Padronização Experimental",
     "overview.card2Desc": "Levantamento sistemático de setups clínicos e experimentais de TBI: feixes, distâncias, fantomas, detectores e protocolos de blindagem pulmonar.",
     "overview.card3Title": "Simulação & Intercomparação",
@@ -65,7 +66,7 @@ window.I18N_DICTIONARY = {
 
     "inst.kicker": "Consórcio Internacional",
     "inst.title": "Instituições Participantes",
-    "inst.subtitle": "Centros de pesquisa, universidades e hospitais colaboradores distribuídos pelos cinco países da rede.",
+    "inst.subtitle": "Centros de pesquisa, universidades e hospitais colaboradores distribuídos pelos seis países da rede.",
     "inst.filterAll": "Todos os Países",
     "inst.searchPlaceholder": "Buscar por instituição, sigla, cidade ou pesquisador...",
     "inst.templateNote": "* Cards abaixo contêm exemplos editáveis em app.js para preencher com os dados oficiais de cada instituição.",
@@ -147,6 +148,7 @@ window.I18N_DICTIONARY = {
     "hero.ctaCollect": "Registro del Centro",
     "hero.ctaMoreInfo": "Info del Proyecto (MCMEG)",
 
+    "countries.BO": "Bolivia",
     "countries.PE": "Perú",
 
     "viewer.hudTitle": "Z-ANATOMY · FANTOMA 3D",
@@ -182,7 +184,7 @@ window.I18N_DICTIONARY = {
     "overview.title": "Cooperación Científica en Dosimetría y Modelado",
     "overview.subtitle": "Estructura diseñada para articular grupos de física médica, radioterapia y simulación Monte Carlo en América Latina.",
     "overview.card1Title": "Red Multinacional",
-    "overview.card1Desc": "Integración de instituciones de Argentina, Brasil, Chile, México y Perú bajo la Convocatoria MCTI/CNPq Nº 02/2026 (Franja A — Redes Temáticas Consolidadas).",
+    "overview.card1Desc": "Integración de instituciones de Argentina, Bolivia, Brasil, Chile, México y Perú bajo la Convocatoria MCTI/CNPq Nº 02/2026 (Franja A — Redes Temáticas Consolidadas).",
     "overview.card2Title": "Estandarización Experimental",
     "overview.card2Desc": "Levantamiento sistemático de configuraciones clínicas y experimentales de TBI: haces, distancias, fantomas, detectores y protocolos de protección pulmonar.",
     "overview.card3Title": "Simulación e Intercomparación",
@@ -194,7 +196,7 @@ window.I18N_DICTIONARY = {
 
     "inst.kicker": "Consorcio Internacional",
     "inst.title": "Instituciones Participantes",
-    "inst.subtitle": "Centros de investigación, universidades y hospitales colaboradores distribuidos en los cinco países de la red.",
+    "inst.subtitle": "Centros de investigación, universidades y hospitales colaboradores distribuidos en los seis países de la red.",
     "inst.filterAll": "Todos los Países",
     "inst.searchPlaceholder": "Buscar por institución, sigla, ciudad o investigador...",
     "inst.templateNote": "* Las tarjetas inferiores contienen ejemplos editables en app.js para completar con los datos oficiales de cada institución.",
@@ -276,6 +278,7 @@ window.I18N_DICTIONARY = {
     "hero.ctaCollect": "Center Setup",
     "hero.ctaMoreInfo": "Project Info (MCMEG)",
 
+    "countries.BO": "Bolivia",
     "countries.PE": "Peru",
 
     "viewer.hudTitle": "Z-ANATOMY · 3D PHANTOM",
@@ -311,7 +314,7 @@ window.I18N_DICTIONARY = {
     "overview.title": "Scientific Cooperation in Dosimetry & Modeling",
     "overview.subtitle": "Designed to connect medical physics, radiotherapy, and Monte Carlo simulation groups across Latin America.",
     "overview.card1Title": "Multinational Network",
-    "overview.card1Desc": "Bringing together institutions from Argentina, Brazil, Chile, Mexico, and Peru under MCTI/CNPq Call Nº 02/2026 (Track A — Consolidated Thematic Networks).",
+    "overview.card1Desc": "Bringing together institutions from Argentina, Bolivia, Brazil, Chile, Mexico, and Peru under MCTI/CNPq Call Nº 02/2026 (Track A — Consolidated Thematic Networks).",
     "overview.card2Title": "Experimental Standardization",
     "overview.card2Desc": "Systematic survey of clinical and experimental TBI setups: beams, distances, phantoms, detectors, and lung shielding protocols.",
     "overview.card3Title": "Simulation & Intercomparison",
@@ -323,7 +326,7 @@ window.I18N_DICTIONARY = {
 
     "inst.kicker": "International Consortium",
     "inst.title": "Participating Institutions",
-    "inst.subtitle": "Collaborating research centers, universities, and hospitals across the five participating countries.",
+    "inst.subtitle": "Collaborating research centers, universities, and hospitals across the six participating countries.",
     "inst.filterAll": "All Countries",
     "inst.searchPlaceholder": "Search by institution, acronym, city, or researcher...",
     "inst.templateNote": "* Cards below contain editable examples in app.js to be updated with official details from each center.",

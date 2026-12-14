@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projeto TBI — Rede Pepe Mujica | CNPq 02/2026</title>
-  <meta name="description" content="Rede Temática Latino-Americana em Irradiação de Corpo Inteiro (TBI) — Chamada Pública MCTI/CNPq Nº 02/2026 - Faixa A. Argentina, Brasil, Chile, México e Peru." />
+  <meta name="description" content="Rede Temática Latino-Americana em Irradiação de Corpo Inteiro (TBI) — Chamada Pública MCTI/CNPq Nº 02/2026 - Faixa A. Argentina, Bolívia, Brasil, Chile, México e Peru." />
   <link rel="icon" type="image/png" href="imagens/Logo-fundoEscuro.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -117,6 +117,10 @@
                 <button class="flag-chip" data-jump-country="AR" title="Argentina">
                   <img src="imagens/Bandeiras-site/Flag_of_Argentina.svg.webp" alt="Bandeira da Argentina" />
                   <span>Argentina</span>
+                </button>
+                <button class="flag-chip" data-jump-country="BO" title="Bolívia">
+                  <img src="imagens/Bandeiras-site/Flag_of_Bolivia_(state).svg.webp" alt="Bandeira da Bolívia" />
+                  <span data-i18n="countries.BO">Bolívia</span>
                 </button>
                 <button class="flag-chip" data-jump-country="BR" title="Brasil">
                   <img src="imagens/Bandeiras-site/Flag_of_Brazil.svg" alt="Bandeira do Brasil" />
@@ -347,7 +351,7 @@
               <div class="pillar-icon">01</div>
               <h3 data-i18n="overview.card1Title">Rede Multinacional</h3>
               <p data-i18n="overview.card1Desc">
-                Integração de instituições da Argentina, Brasil, Chile, México e Peru sob a Chamada MCTI/CNPq Nº 02/2026 (Faixa A — Redes Temáticas Consolidadas).
+                Integração de instituições da Argentina, Bolívia, Brasil, Chile, México e Peru sob a Chamada MCTI/CNPq Nº 02/2026 (Faixa A — Redes Temáticas Consolidadas).
               </p>
             </article>
 
@@ -393,7 +397,7 @@
           <span class="section-kicker" data-i18n="inst.kicker">Consórcio Internacional</span>
           <h1 class="section-title" data-i18n="inst.title">Instituições Participantes</h1>
           <p class="section-subtitle" data-i18n="inst.subtitle">
-            Centros de pesquisa, universidades e hospitais colaboradores distribuídos pelos cinco países da rede.
+            Centros de pesquisa, universidades e hospitais colaboradores distribuídos pelos seis países da rede.
           </p>
         </div>
 
@@ -408,6 +412,11 @@
             <img src="imagens/Bandeiras-site/Flag_of_Argentina.svg.webp" alt="Argentina" />
             <span>Argentina</span>
             <span class="badge-count" id="count-AR">0</span>
+          </button>
+          <button class="filter-btn" data-country="BO">
+            <img src="imagens/Bandeiras-site/Flag_of_Bolivia_(state).svg.webp" alt="Bolívia" />
+            <span data-i18n="countries.BO">Bolívia</span>
+            <span class="badge-count" id="count-BO">0</span>
           </button>
           <button class="filter-btn" data-country="BR">
             <img src="imagens/Bandeiras-site/Flag_of_Brazil.svg" alt="Brasil" />
@@ -481,6 +490,7 @@
                 <select id="base-country" name="country">
                   <option value="">Selecione...</option>
                   <option value="AR">Argentina (+54)</option>
+                  <option value="BO">Bolívia (+591)</option>
                   <option value="BR">Brasil (+55)</option>
                   <option value="CL">Chile (+56)</option>
                   <option value="MX">México (+52)</option>
@@ -508,6 +518,7 @@
                 <div class="phone-input-group">
                   <select id="base-phone-code" aria-label="Código do país">
                     <option value="+54">AR +54</option>
+                    <option value="+591">BO +591</option>
                     <option value="+55" selected>BR +55</option>
                     <option value="+56">CL +56</option>
                     <option value="+52">MX +52</option>
@@ -626,6 +637,7 @@
                     <option>UFMG — MCMEG (Brasil)</option>
                     <option>Hospital Mater Dei (Brasil)</option>
                     <option>Centro Participante — Argentina</option>
+                    <option>Centro Participante — Bolívia</option>
                     <option>Centro Participante — Chile</option>
                     <option>Centro Participante — México</option>
                     <option>Centro Participante — Peru</option>
@@ -754,6 +766,7 @@
       <div class="footer-right">
         <div class="footer-flags">
           <img src="imagens/Bandeiras-site/Flag_of_Argentina.svg.webp" alt="Argentina" title="Argentina" />
+          <img src="imagens/Bandeiras-site/Flag_of_Bolivia_(state).svg.webp" alt="Bolívia" title="Bolívia" />
           <img src="imagens/Bandeiras-site/Flag_of_Brazil.svg" alt="Brasil" title="Brasil" />
           <img src="imagens/Bandeiras-site/Flag_of_Chile.svg.webp" alt="Chile" title="Chile" />
           <img src="imagens/Bandeiras-site/Flag_of_Mexico.svg.webp" alt="México" title="México" />
