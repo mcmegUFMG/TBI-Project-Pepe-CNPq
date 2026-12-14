@@ -1,0 +1,488 @@
+/**
+ * Main application logic:
+ * - Multi-view navigation (Início | Instituições | Coleta de Dados)
+ * - Dark Navy / Light theme toggle with automatic logo switching
+ * - PT / ES / EN localization
+ * - Institutions directory with country filter & search
+ * - Collapsible 4-step example form inside the reserved Data Collection page
+ */
+(function () {
+  "use strict";
+
+  const COUNTRY_META = {
+    AR: { name: "Argentina", flag: "imagens/Bandeiras-site/Flag_of_Argentina.svg.webp" },
+    BR: { name: "Brasil", flag: "imagens/Bandeiras-site/Flag_of_Brazil.svg" },
+    CL: { name: "Chile", flag: "imagens/Bandeiras-site/Flag_of_Chile.svg.webp" },
+    MX: { name: "México", flag: "imagens/Bandeiras-site/Flag_of_Mexico.svg.webp" },
+    PE: { name: "Peru", flag: "imagens/Bandeiras-site/Flag_of_Peru_(1884–1950).svg.webp" }
+  };
+
+  /**
+   * Editable list of participating institutions.
+   * Replace or add entries here as each country's centers are confirmed.
+   */
+  const INSTITUTIONS = [
+    {
+      id: "br-ufmg",
+      country: "BR",
+      name: "Universidade Federal de Minas Gerais (UFMG) — MCMEG",
+      city: "Belo Horizonte, MG",
+      lead: "MCMEG / Dept. de Engenharia Nuclear",
+      role: {
+        pt: "Coordenação Geral",
+        es: "Coordinación General",
+        en: "Lead Coordinator"
+      },
+      isCoordinator: true,
+      focus: {
+        pt: "Modelagem Monte Carlo, fantomas antropomórficos e dosimetria em TBI",
+        es: "Modelado Monte Carlo, fantomas antropomórficos y dosimetría en TBI",
+        en: "Monte Carlo modeling, anthropomorphic phantoms, and TBI dosimetry"
+      },
+      equipment: "Simulação Monte Carlo (PHITS / MCNP / Geant4) · Fantomas",
+      url: "https://mcmegufmg.github.io/website/project-tbi.html"
+    },
+    {
+      id: "br-mater-dei",
+      country: "BR",
+      name: "Hospital Mater Dei — Rede Mater Dei de Saúde (Exemplo)",
+      city: "Belo Horizonte, MG",
+      lead: "Físico Médico Responsável (a preencher)",
+      role: {
+        pt: "Hospital Participante",
+        es: "Hospital Participante",
+        en: "Partner Hospital"
+      },
+      isCoordinator: false,
+      focus: {
+        pt: "Radioterapia clínica, dosimetria experimental e protocolos de TBI",
+        es: "Radioterapia clínica, dosimetría experimental y protocolos de TBI",
+        en: "Clinical radiotherapy, experimental dosimetry, and TBI protocols"
+      },
+      equipment: "LINAC (6 MV, 10 MV) · Exemplo integrado da Aba 1",
+      url: ""
+    },
+    {
+      id: "ar-inst-1",
+      country: "AR",
+      name: "Instituição Participante — Argentina (Exemplo)",
+      city: "Buenos Aires / Bariloche (a definir)",
+      lead: "Pesquisador(a) Responsável (a preencher)",
+      role: {
+        pt: "Centro Participante",
+        es: "Centro Participante",
+        en: "Partner Center"
+      },
+      isCoordinator: false,
+      focus: {
+        pt: "Medições dosimétricas e protocolos clínicos de TBI",
+        es: "Mediciones dosimétricas y protocolos clínicos de TBI",
+        en: "Dosimetric measurements and clinical TBI protocols"
+      },
+      equipment: "A definir (via cadastro base)",
+      url: ""
+    },
+    {
+      id: "cl-inst-1",
+      country: "CL",
+      name: "Instituição Participante — Chile (Exemplo)",
+      city: "Santiago (a definir)",
+      lead: "Pesquisador(a) Responsável (a preencher)",
+      role: {
+        pt: "Centro Participante",
+        es: "Centro Participante",
+        en: "Partner Center"
+      },
+      isCoordinator: false,
+      focus: {
+        pt: "Intercomparação de feixes e física médica hospitalar",
+        es: "Intercomparación de haces y física médica hospitalaria",
+        en: "Beam intercomparison and clinical medical physics"
+      },
+      equipment: "A definir (via cadastro base)",
+      url: ""
+    },
+    {
+      id: "mx-inst-1",
+      country: "MX",
+      name: "Instituição Participante — México (Exemplo)",
+      city: "Ciudad de México (a definir)",
+      lead: "Pesquisador(a) Responsável (a preencher)",
+      role: {
+        pt: "Centro Participante",
+        es: "Centro Participante",
+        en: "Partner Center"
+      },
+      isCoordinator: false,
+      focus: {
+        pt: "Simulação de transporte de radiação e dosimetria",
+        es: "Simulación de transporte de radiación y dosimetría",
+        en: "Radiation transport simulation and dosimetry"
+      },
+      equipment: "A definir (via cadastro base)",
+      url: ""
+    },
+    {
+      id: "pe-inst-1",
+      country: "PE",
+      name: "Instituição Participante — Peru (Exemplo)",
+      city: "Lima (a definir)",
+      lead: "Pesquisador(a) Responsável (a preencher)",
+      role: {
+        pt: "Centro Participante",
+        es: "Centro Participante",
+        en: "Partner Center"
+      },
+      isCoordinator: false,
+      focus: {
+        pt: "Avaliação experimental e garantia da qualidade em TBI",
+        es: "Evaluación experimental y garantía de calidad en TBI",
+        en: "Experimental evaluation and quality assurance in TBI"
+      },
+      equipment: "A definir (via cadastro base)",
+      url: ""
+    }
+  ];
+
+  const state = {
+    lang: "pt",
+    theme: "dark",
+    route: "inicio",
+    countryFilter: "ALL",
+    searchQuery: "",
+    formStep: 1
+  };
+
+  // DOM References
+  const navLinksContainer = document.getElementById("nav-links");
+  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  const langButtons = document.querySelectorAll(".lang-btn");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const instSearchInput = document.getElementById("inst-search");
+  const institutionsGrid = document.getElementById("institutions-grid");
+
+  // Example Form DOM
+  const exampleForm = document.getElementById("example-experiment-form");
+  const prevStepBtn = document.getElementById("prev-step");
+  const nextStepBtn = document.getElementById("next-step");
+  const submitExampleBtn = document.getElementById("submit-example");
+  const stepStatusEl = document.getElementById("step-status");
+  const demoToast = document.getElementById("demo-toast");
+
+  function t(key) {
+    const dict = window.I18N_DICTIONARY?.[state.lang] || window.I18N_DICTIONARY?.pt || {};
+    return dict[key] ?? key;
+  }
+
+  // ------------------------------------------------------------------------
+  // Theme Toggle (Dark Navy <-> Light) + Logo Swap
+  // ------------------------------------------------------------------------
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.setAttribute("data-theme", theme);
+
+    document.querySelectorAll("img[data-dark-src][data-light-src]").forEach((img) => {
+      img.src = theme === "light" ? img.dataset.lightSrc : img.dataset.darkSrc;
+    });
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // Navigation / Views
+  // ------------------------------------------------------------------------
+  function navigateTo(route) {
+    state.route = route;
+
+    document.querySelectorAll(".view-section").forEach((sec) => {
+      sec.classList.toggle("active", sec.id === `view-${route}`);
+    });
+
+    document.querySelectorAll(".nav-link[data-route]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.route === route);
+    });
+
+    if (navLinksContainer) navLinksContainer.classList.remove("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll("[data-route]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateTo(el.dataset.route);
+    });
+  });
+
+  if (mobileMenuBtn && navLinksContainer) {
+    mobileMenuBtn.addEventListener("click", () => {
+      navLinksContainer.classList.toggle("open");
+    });
+  }
+
+  // Flag chips on Hero jump straight to Institutions filtered by that country
+  document.querySelectorAll("[data-jump-country]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      state.countryFilter = chip.dataset.jumpCountry || "ALL";
+      syncFilterButtons();
+      renderInstitutions();
+      navigateTo("instituicoes");
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // Multi-language (PT | ES | EN)
+  // ------------------------------------------------------------------------
+  function applyTranslations() {
+    document.documentElement.lang = state.lang;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (key === "hero.title" || key === "footer.call") {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+    });
+
+    renderInstitutions();
+    updateStepperUI();
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.dataset.lang;
+      langButtons.forEach((b) => b.classList.toggle("active", b === btn));
+      applyTranslations();
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // Institutions Directory & Country Filter
+  // ------------------------------------------------------------------------
+  function updateCountryCounts() {
+    const counts = { ALL: INSTITUTIONS.length, AR: 0, BR: 0, CL: 0, MX: 0, PE: 0 };
+    INSTITUTIONS.forEach((item) => {
+      if (counts[item.country] !== undefined) counts[item.country] += 1;
+    });
+
+    Object.entries(counts).forEach(([code, count]) => {
+      const el = document.getElementById(`count-${code}`);
+      if (el) el.textContent = String(count);
+    });
+  }
+
+  function syncFilterButtons() {
+    filterButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.country === state.countryFilter);
+    });
+  }
+
+  function renderInstitutions() {
+    if (!institutionsGrid) return;
+
+    const q = state.searchQuery.trim().toLowerCase();
+    const filtered = INSTITUTIONS.filter((inst) => {
+      const matchesCountry = state.countryFilter === "ALL" || inst.country === state.countryFilter;
+      if (!matchesCountry) return false;
+      if (!q) return true;
+
+      const focusText = inst.focus[state.lang] || inst.focus.pt;
+      const haystack = `${inst.name} ${inst.city} ${inst.lead} ${focusText}`.toLowerCase();
+      return haystack.includes(q);
+    });
+
+    if (filtered.length === 0) {
+      institutionsGrid.innerHTML = `<div class="empty-state">${t("inst.empty")}</div>`;
+      return;
+    }
+
+    institutionsGrid.innerHTML = filtered
+      .map((inst) => {
+        const meta = COUNTRY_META[inst.country];
+        const countryLabel = inst.country === "PE" ? t("countries.PE") : meta.name;
+        const roleText = inst.role[state.lang] || inst.role.pt;
+        const focusText = inst.focus[state.lang] || inst.focus.pt;
+        const linkHtml = inst.url
+          ? `<a href="${inst.url}" target="_blank" rel="noopener noreferrer" class="inst-link">${t("inst.visitSite")}</a>`
+          : `<span class="template-note">${inst.country}</span>`;
+
+        return `
+          <article class="inst-card">
+            <div class="inst-card-top">
+              <span class="inst-country-pill">
+                <img src="${meta.flag}" alt="${countryLabel}" />
+                <span>${countryLabel}</span>
+              </span>
+              <span class="inst-role-tag ${inst.isCoordinator ? "coord" : ""}">${roleText}</span>
+            </div>
+            <h3>${inst.name}</h3>
+            <div class="inst-meta">
+              <div><strong>${t("inst.cityLabel")}</strong> ${inst.city}</div>
+              <div><strong>${t("inst.leadLabel")}</strong> ${inst.lead}</div>
+              <div><strong>${t("inst.equipLabel")}</strong> ${inst.equipment || "—"}</div>
+              <div><strong>${t("inst.focusLabel")}</strong> ${focusText}</div>
+            </div>
+            <div class="inst-card-footer">
+              ${linkHtml}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.countryFilter = btn.dataset.country || "ALL";
+      syncFilterButtons();
+      renderInstitutions();
+    });
+  });
+
+  if (instSearchInput) {
+    instSearchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value || "";
+      renderInstitutions();
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // Top-level Form Tabs: Center & Equipment Setup + TBI Experiment Log
+  // ------------------------------------------------------------------------
+
+  // Sync country -> DDI calling code in Base form
+  const baseCountrySelect = document.getElementById("base-country");
+  const basePhoneCodeSelect = document.getElementById("base-phone-code");
+  const DDI_MAP = { AR: "+54", BR: "+55", CL: "+56", MX: "+52", PE: "+51" };
+  if (baseCountrySelect && basePhoneCodeSelect) {
+    baseCountrySelect.addEventListener("change", () => {
+      const ddi = DDI_MAP[baseCountrySelect.value];
+      if (ddi) basePhoneCodeSelect.value = ddi;
+    });
+  }
+
+  // Dynamic equipment list (+ Add / Remove)
+  const addEquipBtn = document.getElementById("add-equipment-btn");
+  const equipmentList = document.getElementById("equipment-list");
+  function refreshEquipmentLabels() {
+    if (!equipmentList) return;
+    const items = equipmentList.querySelectorAll(".equipment-item");
+    items.forEach((item, idx) => {
+      item.dataset.equipIndex = String(idx + 1);
+      const tag = item.querySelector(".equipment-tag");
+      if (tag) tag.textContent = `#${idx + 1}`;
+      const rmBtn = item.querySelector(".remove-equip-btn");
+      if (rmBtn) rmBtn.classList.toggle("hidden", items.length <= 1);
+    });
+  }
+
+  if (addEquipBtn && equipmentList) {
+    addEquipBtn.addEventListener("click", () => {
+      const template = equipmentList.querySelector(".equipment-item");
+      if (!template) return;
+      const clone = template.cloneNode(true);
+      clone.querySelectorAll("input[type='text']").forEach((inp) => { inp.value = ""; });
+      clone.querySelectorAll("input[type='checkbox']").forEach((cb) => { cb.checked = false; });
+      const rmBtn = clone.querySelector(".remove-equip-btn");
+      if (rmBtn) {
+        rmBtn.addEventListener("click", () => {
+          clone.remove();
+          refreshEquipmentLabels();
+        });
+      }
+      equipmentList.appendChild(clone);
+      refreshEquipmentLabels();
+    });
+
+    const firstRm = equipmentList.querySelector(".remove-equip-btn");
+    if (firstRm) {
+      firstRm.addEventListener("click", () => {
+        if (equipmentList.querySelectorAll(".equipment-item").length > 1) {
+          firstRm.closest(".equipment-item")?.remove();
+          refreshEquipmentLabels();
+        }
+      });
+    }
+  }
+
+  const baseForm = document.getElementById("example-base-form");
+  const baseDemoToast = document.getElementById("base-demo-toast");
+  if (baseForm) {
+    baseForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (baseDemoToast) {
+        baseDemoToast.textContent = t("base.demoSuccess");
+        baseDemoToast.classList.remove("hidden");
+      }
+    });
+  }
+
+  function updateStepperUI() {
+    const total = 3;
+    const step = state.formStep;
+
+    document.querySelectorAll(".step-item").forEach((item) => {
+      const s = Number(item.dataset.step);
+      item.classList.toggle("active", s === step);
+      item.classList.toggle("done", s < step);
+    });
+
+    document.querySelectorAll(".form-step").forEach((pane) => {
+      const s = Number(pane.dataset.step);
+      pane.classList.toggle("active", s === step);
+    });
+
+    if (prevStepBtn) prevStepBtn.disabled = step === 1;
+    if (nextStepBtn) nextStepBtn.classList.toggle("hidden", step === total);
+    if (submitExampleBtn) submitExampleBtn.classList.toggle("hidden", step !== total);
+
+    if (stepStatusEl) {
+      stepStatusEl.textContent = t("form.stepStatus")
+        .replace("{current}", String(step))
+        .replace("{total}", String(total));
+    }
+  }
+
+  if (prevStepBtn) {
+    prevStepBtn.addEventListener("click", () => {
+      if (state.formStep > 1) {
+        state.formStep -= 1;
+        updateStepperUI();
+      }
+    });
+  }
+
+  if (nextStepBtn) {
+    nextStepBtn.addEventListener("click", () => {
+      if (state.formStep < 3) {
+        state.formStep += 1;
+        updateStepperUI();
+      }
+    });
+  }
+
+  if (exampleForm) {
+    exampleForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (demoToast) {
+        demoToast.textContent = t("form.demoSuccess");
+        demoToast.classList.remove("hidden");
+      }
+    });
+  }
+
+  // Initialize
+  updateCountryCounts();
+  applyTheme("dark");
+  applyTranslations();
+})();

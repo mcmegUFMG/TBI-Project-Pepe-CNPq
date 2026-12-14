@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto TBI — Rede Pepe Mujica | CNPq 02/2026</title>
+  <meta name="description" content="Rede Temática Latino-Americana em Irradiação de Corpo Inteiro (TBI) — Chamada Pública MCTI/CNPq Nº 02/2026 - Faixa A. Argentina, Brasil, Chile, México e Peru." />
+  <link rel="icon" type="image/png" href="imagens/Logo-fundoEscuro.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background atmospheric grid -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" data-route="inicio">
+        <img
+          id="nav-logo"
+          src="imagens/Logo-fundoClaro.png"
+          data-dark-src="imagens/Logo-fundoClaro.png"
+          data-light-src="imagens/Logo-fundoEscuro.png"
+          alt="Logo Projeto Pepe Mujica CNPq"
+          class="brand-logo"
+        />
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brand.title">Rede TBI · Pepe Mujica</span>
+          <span class="brand-subtitle" data-i18n="brand.subtitle">MCTI/CNPq Nº 02/2026 · Faixa A</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+        <button class="nav-link active" data-route="inicio" data-i18n="nav.home">Início</button>
+        <button class="nav-link" data-route="instituicoes" data-i18n="nav.institutions">Instituições</button>
+        <button class="nav-link" data-route="centro" data-i18n="nav.center">Centro &amp; Equipamentos</button>
+        <button class="nav-link" data-route="experimento" data-i18n="nav.experiment">Experimento TBI</button>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <button class="lang-btn active" data-lang="pt">PT</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Theme Toggle (Dark Navy / Light) -->
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== TAB / VIEW: INÍCIO ===================== -->
+    <section id="view-inicio" class="view-section active">
+      <!-- HERO PANEL -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <!-- Left Column -->
+          <div class="hero-content">
+            <a
+              href="https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-02-2026/chamada-publica-mcti-cnpq-no-02-2026-programa-de-cooperacao-latino-americana-e-caribenha-em-ciencia-tecnologia-e-inovacao-prosul-pepe-mujica"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero-badge"
+            >
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero.badge">Chamada Pública MCTI/CNPq Nº 02/2026 · Faixa A · Redes Temáticas</span>
+            </a>
+
+            <div class="hero-logo-lockup">
+              <img
+                id="hero-logo"
+                src="imagens/Logo-fundoClaro.png"
+                data-dark-src="imagens/Logo-fundoClaro.png"
+                data-light-src="imagens/Logo-fundoEscuro.png"
+                alt="Selo Oficial Rede Pepe Mujica CNPq - MCMEG"
+                class="hero-emblem"
+              />
+              <div>
+                <h1 class="hero-title" data-i18n="hero.title">
+                  Rede Latino-Americana de Pesquisa em <span class="text-gradient">Irradiação de Corpo Inteiro (TBI)</span>
+                </h1>
+              </div>
+            </div>
+
+            <p class="hero-description" data-i18n="hero.description">
+              Plataforma colaborativa do Programa Pepe Mujica (CNPq) dedicada à integração de dados experimentais, protocolos clínicos e modelagem computacional em TBI entre centros de referência da América Latina.
+            </p>
+
+            <!-- Participating Countries Strip -->
+            <div class="countries-strip">
+              <span class="strip-label" data-i18n="hero.countriesLabel">Países participantes:</span>
+              <div class="flags-row">
+                <button class="flag-chip" data-jump-country="AR" title="Argentina">
+                  <img src="imagens/Bandeiras-site/Flag_of_Argentina.svg.webp" alt="Bandeira da Argentina" />
+                  <span>Argentina</span>
+                </button>
+                <button class="flag-chip" data-jump-country="BR" title="Brasil">
+                  <img src="imagens/Bandeiras-site/Flag_of_Brazil.svg" alt="Bandeira do Brasil" />
+                  <span>Brasil</span>
+                </button>
+                <button class="flag-chip" data-jump-country="CL" title="Chile">
+                  <img src="imagens/Bandeiras-site/Flag_of_Chile.svg.webp" alt="Bandeira do Chile" />
+                  <span>Chile</span>
+                </button>
+                <button class="flag-chip" data-jump-country="MX" title="México">
+                  <img src="imagens/Bandeiras-site/Flag_of_Mexico.svg.webp" alt="Bandeira do México" />
+                  <span>México</span>
+                </button>
+                <button class="flag-chip" data-jump-country="PE" title="Peru">
+                  <img src="imagens/Bandeiras-site/Flag_of_Peru_(1884–1950).svg.webp" alt="Bandeira do Peru" />
+                  <span data-i18n="countries.PE">Peru</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- CTAs -->
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-route="instituicoes">
+                <span data-i18n="hero.ctaInstitutions">Ver Instituições Participantes</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14m-7-7 7 7-7 7"></path>
+                </svg>
+              </button>
+              <button class="btn btn-secondary" data-route="centro">
+                <span data-i18n="hero.ctaCollect">Cadastro do Centro</span>
+              </button>
+              <a
+                href="https://mcmegufmg.github.io/website/project-tbi.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                <span data-i18n="hero.ctaMoreInfo">Info do Projeto (MCMEG)</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 3D Wireframe Human Body -->
+          <div class="hero-visual">
+            <div class="wireframe-panel" id="wireframe-panel">
+              <div class="panel-hud-top">
+                <div class="hud-tag">
+                  <span class="hud-dot"></span>
+                  <span data-i18n="viewer.hudTitle">Z-ANATOMY · PHANTOM 3D</span>
+                </div>
+                <div class="hud-controls">
+                  <button id="toggle-layers-menu" class="hud-btn" type="button" aria-expanded="false" aria-controls="layers-popover">
+                    <span data-i18n="viewer.layers">Camadas ▾</span>
+                  </button>
+                  <button id="toggle-autorotate" class="hud-btn active" type="button" data-i18n-title="viewer.autoRotateTitle" title="Alternar rotação automática">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                      <polyline points="21 3 21 9 15 9"></polyline>
+                    </svg>
+                    <span data-i18n="viewer.auto">Auto</span>
+                  </button>
+                  <button id="toggle-scan" class="hud-btn active" type="button" data-i18n-title="viewer.scanTitle" title="Alternar plano de varredura">
+                    <span data-i18n="viewer.scan">Varredura</span>
+                  </button>
+                  <button id="toggle-pick-origin" class="hud-btn" type="button" title="Clique no corpo ou órgão para definir a origem da rotação e zoom">
+                    <span data-i18n="viewer.origin">Origem</span>
+                  </button>
+                  <button id="reset-camera" class="hud-btn" type="button" data-i18n-title="viewer.resetTitle" title="Resetar ângulo">
+                    <span data-i18n="viewer.reset">Reset</span>
+                  </button>
+                  <button id="toggle-fullscreen" class="hud-btn hud-btn-icon" type="button" title="Expandir / Tela inteira" aria-label="Expandir visualizador 3D">
+                    <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <polyline points="9 21 3 21 3 15"></polyline>
+                      <line x1="21" y1="3" x2="14" y2="10"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                    <svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="4 14 10 14 10 20"></polyline>
+                      <polyline points="20 10 14 10 14 4"></polyline>
+                      <line x1="14" y1="10" x2="21" y2="3"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="wireframe-stage" class="wireframe-stage">
+                <canvas id="wireframe-canvas" aria-label="Modelo 3D interativo de corpo humano em wireframe"></canvas>
+
+                <div id="pick-origin-banner" class="pick-origin-banner hidden" data-i18n="viewer.pickHint">
+                  Clique em qualquer ponto do corpo ou órgão para definir a origem
+                </div>
+
+                <!-- Floating Anatomical Layers Menu (TBI Organs) -->
+                <div id="layers-popover" class="layers-popover hidden" role="dialog" aria-label="Camadas anatômicas">
+                  <div class="layers-header">
+                    <span data-i18n="viewer.layersTitle">Órgãos de Risco (TBI)</span>
+                    <button id="close-layers-menu" class="layers-close" type="button" aria-label="Fechar">×</button>
+                  </div>
+                  <div class="layers-list" id="layers-list">
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="body" checked />
+                      <span class="layer-swatch" style="background:#22d3ee"></span>
+                      <span data-i18n="organ.body">Pele (Contorno)</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="lungs" />
+                      <span class="layer-swatch" style="background:#f59e0b"></span>
+                      <span data-i18n="organ.lungs">Pulmões</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="kidneys" />
+                      <span class="layer-swatch" style="background:#34d399"></span>
+                      <span data-i18n="organ.kidneys">Rins</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="lenses" />
+                      <span class="layer-swatch" style="background:#facc15"></span>
+                      <span data-i18n="organ.lenses">Cristalinos</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="heart" />
+                      <span class="layer-swatch" style="background:#f43f5e"></span>
+                      <span data-i18n="organ.heart">Coração</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="liver" />
+                      <span class="layer-swatch" style="background:#10b981"></span>
+                      <span data-i18n="organ.liver">Fígado</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="brain" />
+                      <span class="layer-swatch" style="background:#c084fc"></span>
+                      <span data-i18n="organ.brain">Cérebro</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="thyroid" />
+                      <span class="layer-swatch" style="background:#fb923c"></span>
+                      <span data-i18n="organ.thyroid">Tireoide</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="gi" />
+                      <span class="layer-swatch" style="background:#a3e635"></span>
+                      <span data-i18n="organ.gi">Estômago e Intestinos</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="spinal_cord" />
+                      <span class="layer-swatch" style="background:#818cf8"></span>
+                      <span data-i18n="organ.spinal_cord">Medula Espinhal</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="gonads" />
+                      <span class="layer-swatch" style="background:#f472b6"></span>
+                      <span data-i18n="organ.gonads">Gônadas</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="bladder" />
+                      <span class="layer-swatch" style="background:#2dd4bf"></span>
+                      <span data-i18n="organ.bladder">Bexiga</span>
+                    </label>
+                    <label class="layer-item">
+                      <input type="checkbox" data-layer="skeleton" />
+                      <span class="layer-swatch" style="background:#93c5fd"></span>
+                      <span data-i18n="organ.skeleton">Fêmures e Esqueleto</span>
+                    </label>
+                  </div>
+                  <div class="layers-actions">
+                    <button id="layers-show-all" class="layers-action-btn" type="button" data-i18n="viewer.showAll">Todos</button>
+                    <button id="layers-skin-only" class="layers-action-btn" type="button" data-i18n="viewer.skinOnly">Apenas Pele</button>
+                  </div>
+                </div>
+                <!-- Subtle anatomical view presets (purely interactive visual design) -->
+                <div class="view-presets">
+                  <button class="preset-btn" data-view="front" data-i18n="viewer.front">Frontal (AP)</button>
+                  <button class="preset-btn" data-view="side" data-i18n="viewer.side">Lateral</button>
+                  <button class="preset-btn" data-view="back" data-i18n="viewer.back">Posterior (PA)</button>
+                  <button class="preset-btn" data-view="iso" data-i18n="viewer.iso">3D Iso</button>
+                </div>
+
+                <!-- Interactive Scan Plane Height Scrubber -->
+                <div class="scan-slider-wrap" id="scan-slider-wrap" title="Arraste para mover a varredura manualmente">
+                  <span class="scan-slider-label">Z</span>
+                  <div class="scan-slider-track">
+                    <input
+                      id="scan-height-slider"
+                      type="range"
+                      min="-160"
+                      max="160"
+                      value="0"
+                      step="1"
+                      aria-label="Altura do plano de varredura"
+                    />
+                  </div>
+                  <button id="scan-auto-btn" class="scan-auto-btn active" type="button" title="Alternar varredura automática">
+                    AUTO
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel-hud-bottom">
+                <span class="hud-hint" data-i18n="viewer.hint">
+                  Arraste para rotacionar · Scroll para zoom · Visualização conceitual TBI
+                </span>
+                <span class="hud-coords" id="hud-angle">AZ: 000° · EL: +12°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OVERVIEW / OBJECTIVES STRIP -->
+      <div class="overview-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker" data-i18n="overview.kicker">Sobre a Rede Temática</span>
+            <h2 class="section-title" data-i18n="overview.title">Cooperação Científica em Dosimetria e Modelagem</h2>
+            <p class="section-subtitle" data-i18n="overview.subtitle">
+              Estrutura pensada para articular grupos de física médica, radioterapia e simulação Monte Carlo na América Latina.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <div class="pillar-icon">01</div>
+              <h3 data-i18n="overview.card1Title">Rede Multinacional</h3>
+              <p data-i18n="overview.card1Desc">
+                Integração de instituições da Argentina, Brasil, Chile, México e Peru sob a Chamada MCTI/CNPq Nº 02/2026 (Faixa A — Redes Temáticas Consolidadas).
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon">02</div>
+              <h3 data-i18n="overview.card2Title">Padronização Experimental</h3>
+              <p data-i18n="overview.card2Desc">
+                Levantamento sistemático de setups clínicos e experimentais de TBI: feixes, distâncias, fantomas, detectores e protocolos de blindagem pulmonar.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon">03</div>
+              <h3 data-i18n="overview.card3Title">Simulação & Intercomparação</h3>
+              <p data-i18n="overview.card3Desc">
+                Base comum para validação cruzada entre medições dosimétricas experimentais e modelos computacionais Monte Carlo em fantomas antropomórficos.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK PREVIEW OF INSTITUTIONS ON HOME -->
+      <div class="home-institutions-preview">
+        <div class="container">
+          <div class="preview-banner">
+            <div>
+              <h3 data-i18n="homeInst.title">Instituições Participantes por País</h3>
+              <p data-i18n="homeInst.desc">Explore os centros envolvidos ou filtre diretamente por país participante.</p>
+            </div>
+            <button class="btn btn-primary" data-route="instituicoes" data-i18n="homeInst.btn">
+              Abrir Painel de Instituições
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB / VIEW: INSTITUIÇÕES ===================== -->
+    <section id="view-instituicoes" class="view-section">
+      <div class="container page-container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="inst.kicker">Consórcio Internacional</span>
+          <h1 class="section-title" data-i18n="inst.title">Instituições Participantes</h1>
+          <p class="section-subtitle" data-i18n="inst.subtitle">
+            Centros de pesquisa, universidades e hospitais colaboradores distribuídos pelos cinco países da rede.
+          </p>
+        </div>
+
+        <!-- Country Filter Bar -->
+        <div class="filter-bar" role="tablist" aria-label="Filtrar instituições por país">
+          <button class="filter-btn active" data-country="ALL">
+            <span class="filter-count-dot"></span>
+            <span data-i18n="inst.filterAll">Todos os Países</span>
+            <span class="badge-count" id="count-ALL">0</span>
+          </button>
+          <button class="filter-btn" data-country="AR">
+            <img src="imagens/Bandeiras-site/Flag_of_Argentina.svg.webp" alt="Argentina" />
+            <span>Argentina</span>
+            <span class="badge-count" id="count-AR">0</span>
+          </button>
+          <button class="filter-btn" data-country="BR">
+            <img src="imagens/Bandeiras-site/Flag_of_Brazil.svg" alt="Brasil" />
+            <span>Brasil</span>
+            <span class="badge-count" id="count-BR">0</span>
+          </button>
+          <button class="filter-btn" data-country="CL">
+            <img src="imagens/Bandeiras-site/Flag_of_Chile.svg.webp" alt="Chile" />
+            <span>Chile</span>
+            <span class="badge-count" id="count-CL">0</span>
+          </button>
+          <button class="filter-btn" data-country="MX">
+            <img src="imagens/Bandeiras-site/Flag_of_Mexico.svg.webp" alt="México" />
+            <span>México</span>
+            <span class="badge-count" id="count-MX">0</span>
+          </button>
+          <button class="filter-btn" data-country="PE">
+            <img src="imagens/Bandeiras-site/Flag_of_Peru_(1884–1950).svg.webp" alt="Peru" />
+            <span data-i18n="countries.PE">Peru</span>
+            <span class="badge-count" id="count-PE">0</span>
+          </button>
+        </div>
+
+        <!-- Search within institutions -->
+        <div class="inst-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="inst-search"
+              type="search"
+              placeholder="Buscar por instituição, sigla, cidade ou pesquisador..."
+              data-i18n-placeholder="inst.searchPlaceholder"
+            />
+          </div>
+          <span class="template-note" data-i18n="inst.templateNote">
+            * Cards abaixo contêm exemplos editáveis em app.js para preencher com os dados oficiais de cada instituição.
+          </span>
+        </div>
+
+        <!-- Institutions Grid -->
+        <div id="institutions-grid" class="institutions-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB / VIEW: CENTRO & EQUIPAMENTOS ===================== -->
+    <section id="view-centro" class="view-section">
+      <div class="container page-container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="center.kicker">Dados Base · Protótipo</span>
+          <h1 class="section-title" data-i18n="center.title">Cadastro do Centro &amp; Equipamentos</h1>
+          <p class="section-subtitle" data-i18n="center.subtitle">
+            Preenchido uma única vez por instituição participante. Essas informações base integram diretamente a aba Instituições.
+          </p>
+        </div>
+
+        <div class="example-banner">
+          <span class="example-pill" data-i18n="collect.examplePill">APENAS EXEMPLO VISUAL</span>
+          <span data-i18n="center.exampleNote">
+            Estrutura demonstrativa para definir os campos de identificação e equipamentos do centro. Nenhum dado é enviado.
+          </span>
+        </div>
+
+        <div class="stepper-card">
+          <form id="example-base-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label data-i18n="form.country">País</label>
+                <select id="base-country" name="country">
+                  <option value="">Selecione...</option>
+                  <option value="AR">Argentina (+54)</option>
+                  <option value="BR">Brasil (+55)</option>
+                  <option value="CL">Chile (+56)</option>
+                  <option value="MX">México (+52)</option>
+                  <option value="PE">Peru (+51)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-i18n="form.institution">Instituição / Hospital</label>
+                <input type="text" placeholder="Ex.: Hospital Mater Dei / UFMG" />
+              </div>
+              <div class="field">
+                <label data-i18n="base.city">Cidade / Estado</label>
+                <input type="text" placeholder="Ex.: Belo Horizonte, MG" />
+              </div>
+              <div class="field">
+                <label data-i18n="form.researcher">Pesquisador(a) / Físico Médico Responsável</label>
+                <input type="text" placeholder="Nome completo" />
+              </div>
+              <div class="field">
+                <label data-i18n="form.email">E-mail Institucional</label>
+                <input type="email" placeholder="fisica.medica@hospital.org" />
+              </div>
+              <div class="field">
+                <label data-i18n="base.phone">Telefone / WhatsApp (com DDI do país)</label>
+                <div class="phone-input-group">
+                  <select id="base-phone-code" aria-label="Código do país">
+                    <option value="+54">AR +54</option>
+                    <option value="+55" selected>BR +55</option>
+                    <option value="+56">CL +56</option>
+                    <option value="+52">MX +52</option>
+                    <option value="+51">PE +51</option>
+                  </select>
+                  <input type="tel" placeholder="(31) 99999-0000" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Equipment List -->
+            <div class="equipment-section">
+              <div class="equipment-header">
+                <div>
+                  <h4 data-i18n="base.equipTitle">Equipamentos Disponíveis no Centro</h4>
+                  <span class="template-note" data-i18n="base.equipHint">Adicione quantos aceleradores ou unidades o centro utilizar no projeto.</span>
+                </div>
+                <button id="add-equipment-btn" class="btn btn-secondary btn-sm" type="button" data-i18n="base.addEquip">
+                  + Adicionar equipamento
+                </button>
+              </div>
+
+              <div id="equipment-list" class="equipment-list">
+                <div class="equipment-item" data-equip-index="1">
+                  <div class="equipment-item-head">
+                    <span class="equipment-tag" data-i18n="base.equipNum">Equipamento #1</span>
+                    <button class="remove-equip-btn hidden" type="button" title="Remover equipamento">×</button>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label data-i18n="form.unit">Unidade de Irradiação</label>
+                      <select>
+                        <option>Acelerador Linear (LINAC)</option>
+                        <option>Cobalto-60 (Co-60)</option>
+                        <option>Tomoterapia / Helical</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label data-i18n="base.model">Modelo / Fabricante</label>
+                      <input type="text" placeholder="Ex.: Varian TrueBeam / Elekta Versa HD" />
+                    </div>
+                    <div class="field full-width">
+                      <label data-i18n="base.energies">Energias que o equipamento emite</label>
+                      <div class="energy-chips">
+                        <label class="energy-chip"><input type="checkbox" /><span>4 MV</span></label>
+                        <label class="energy-chip"><input type="checkbox" checked /><span>6 MV</span></label>
+                        <label class="energy-chip"><input type="checkbox" /><span>6 MV FFF</span></label>
+                        <label class="energy-chip"><input type="checkbox" checked /><span>10 MV</span></label>
+                        <label class="energy-chip"><input type="checkbox" /><span>10 MV FFF</span></label>
+                        <label class="energy-chip"><input type="checkbox" /><span>15 MV</span></label>
+                        <label class="energy-chip"><input type="checkbox" /><span>18 MV</span></label>
+                        <label class="energy-chip"><input type="checkbox" /><span>Co-60</span></label>
+                        <label class="energy-chip"><input type="checkbox" /><span>Elétrons</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stepper-footer">
+              <span class="template-note" data-i18n="base.footerHint">Exemplo de integração direta com a aba Instituições</span>
+              <button class="btn btn-primary" type="submit" data-i18n="base.submitDemo">Testar Cadastro do Centro (Demo)</button>
+            </div>
+          </form>
+          <div id="base-demo-toast" class="demo-toast hidden" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB / VIEW: EXPERIMENTO TBI ===================== -->
+    <section id="view-experimento" class="view-section">
+      <div class="container page-container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="exp.kicker">Coleta Experimental · Protótipo</span>
+          <h1 class="section-title" data-i18n="exp.title">Registro do Experimento TBI</h1>
+          <p class="section-subtitle" data-i18n="exp.subtitle">
+            Submissão dos parâmetros específicos de cada experimento ou protocolo clínico (técnica TBI, taxa de dose, geometria e dosimetria).
+          </p>
+        </div>
+
+        <div class="example-banner">
+          <span class="example-pill" data-i18n="collect.examplePill">APENAS EXEMPLO VISUAL</span>
+          <span data-i18n="exp.exampleNote">
+            Protótipo ilustrativo em 3 etapas para apoiar a definição dos futuros campos do experimento. Nenhum dado é enviado.
+          </span>
+        </div>
+
+        <div class="stepper-card">
+          <!-- Stepper Progress (3 focused experiment steps) -->
+          <div class="stepper-header">
+            <div class="step-item active" data-step="1">
+              <span class="step-num">1</span>
+              <span class="step-label" data-i18n="form.step1">Técnica &amp; Feixe</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="2">
+              <span class="step-num">2</span>
+              <span class="step-label" data-i18n="form.step2">Geometria</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="3">
+              <span class="step-num">3</span>
+              <span class="step-label" data-i18n="form.step3">Fantoma &amp; Dosimetria</span>
+            </div>
+          </div>
+
+          <!-- Form Body -->
+          <form id="example-experiment-form" novalidate>
+            <!-- Step 1: Link to registered center/equipment + TBI technique & dose rate -->
+            <div class="form-step active" data-step="1">
+              <div class="form-grid">
+                <div class="field">
+                  <label data-i18n="form.linkedCenter">Centro / Instituição</label>
+                  <select>
+                    <option>UFMG — MCMEG (Brasil)</option>
+                    <option>Hospital Mater Dei (Brasil)</option>
+                    <option>Centro Participante — Argentina</option>
+                    <option>Centro Participante — Chile</option>
+                    <option>Centro Participante — México</option>
+                    <option>Centro Participante — Peru</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label data-i18n="form.linkedEquip">Equipamento Utilizado</label>
+                  <select>
+                    <option>Equipamento #1 — LINAC (6 MV / 10 MV)</option>
+                    <option>Equipamento #2 — Co-60</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label data-i18n="form.technique">Técnica TBI</label>
+                  <select>
+                    <option>AP / PA</option>
+                    <option>Bilateral</option>
+                    <option>VMAT-TBI</option>
+                    <option>Sweeping Beam / Outra</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label data-i18n="form.energy">Energia do Experimento</label>
+                  <input type="text" placeholder="Ex.: 6 MV" />
+                </div>
+                <div class="field">
+                  <label data-i18n="form.doseRate">Taxa de Dose (MU/min ou Gy/min)</label>
+                  <input type="text" placeholder="Ex.: 100 MU/min (ou 0.12 Gy/min)" />
+                </div>
+                <div class="field">
+                  <label data-i18n="form.prescribedDose">Dose Prescrita / Fracionamento</label>
+                  <input type="text" placeholder="Ex.: 12 Gy em 6 frações (2 Gy/fx)" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Geometry -->
+            <div class="form-step" data-step="2">
+              <div class="form-grid">
+                <div class="field">
+                  <label data-i18n="form.ssd">Distância Fonte-Superfície / Eixo (SSD/SAD)</label>
+                  <input type="text" placeholder="Ex.: 380 cm" />
+                </div>
+                <div class="field">
+                  <label data-i18n="form.fieldSize">Tamanho de Campo / Colimação</label>
+                  <input type="text" placeholder="Ex.: 40 x 40 cm² (rotação 45°)" />
+                </div>
+                <div class="field">
+                  <label data-i18n="form.spoiler">Uso de Beam Spoiler / Atenuador</label>
+                  <select>
+                    <option>Sim (Acrílico / PMMA)</option>
+                    <option>Não</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label data-i18n="form.lungBlock">Blindagem / Compensador Pulmonar</label>
+                  <input type="text" placeholder="Ex.: Blocos de Cerrobend (HVL)" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Phantom & Dosimetry -->
+            <div class="form-step" data-step="3">
+              <div class="form-grid">
+                <div class="field">
+                  <label data-i18n="form.phantom">Tipo de Fantoma Utilizado</label>
+                  <select>
+                    <option>Antropomórfico (Alderson RANDO / CIRS)</option>
+                    <option>Água / Tanque Dosimétrico</option>
+                    <option>Placas de Água Sólida / PMMA</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label data-i18n="form.detectors">Detectores</label>
+                  <input type="text" placeholder="Ex.: Câmara de Ionização, TLD-100, OSLD, Gafchromic EBT3" />
+                </div>
+                <div class="field full-width">
+                  <label data-i18n="form.notes">Órgãos Avaliados, Código Monte Carlo e Link para Dados Brutos</label>
+                  <textarea rows="3" placeholder="Ex.: Pulmões, cristalinos, rins, linha média; simulação PHITS/MCNP/Geant4; link para planilha/DICOM..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step Controls -->
+            <div class="stepper-footer">
+              <button id="prev-step" class="btn btn-secondary" type="button" disabled data-i18n="form.prev">Anterior</button>
+              <div class="step-status" id="step-status">Etapa 1 de 3</div>
+              <button id="next-step" class="btn btn-primary" type="button" data-i18n="form.next">Próxima Etapa</button>
+              <button id="submit-example" class="btn btn-primary hidden" type="submit" data-i18n="form.submitDemo">Testar Envio (Demo)</button>
+            </div>
+          </form>
+
+          <div id="demo-toast" class="demo-toast hidden" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (inverted contrast bar for CNPq & MCMEG signatures) -->
+  <footer class="footer">
+    <div class="footer-container footer-inner">
+      <div class="footer-left">
+        <a
+          href="https://www.gov.br/cnpq/pt-br"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-logo-link"
+          title="CNPq — Conselho Nacional de Desenvolvimento Científico e Tecnológico"
+        >
+          <img
+            id="cnpq-logo"
+            src="imagens/CNPq/horizontalassinaturaclaropng-CNPq.png"
+            data-dark-src="imagens/CNPq/horizontalassinaturaclaropng-CNPq.png"
+            data-light-src="imagens/CNPq/horizontalassinaturaescuropng.png"
+            alt="CNPq · Ministério da Ciência, Tecnologia e Inovação · Governo do Brasil"
+            class="footer-cnpq-logo"
+          />
+        </a>
+      </div>
+
+      <div class="footer-project-info">
+        <strong data-i18n="footer.title">Projeto TBI · Programa Pepe Mujica (CNPq)</strong>
+        <p data-i18n="footer.call">Chamada Pública MCTI/CNPq Nº 02/2026<br />Faixa A - Redes Temáticas de Pesquisa Consolidadas</p>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-flags">
+          <img src="imagens/Bandeiras-site/Flag_of_Argentina.svg.webp" alt="Argentina" title="Argentina" />
+          <img src="imagens/Bandeiras-site/Flag_of_Brazil.svg" alt="Brasil" title="Brasil" />
+          <img src="imagens/Bandeiras-site/Flag_of_Chile.svg.webp" alt="Chile" title="Chile" />
+          <img src="imagens/Bandeiras-site/Flag_of_Mexico.svg.webp" alt="México" title="México" />
+          <img src="imagens/Bandeiras-site/Flag_of_Peru_(1884–1950).svg.webp" alt="Peru" title="Peru" />
+        </div>
+
+        <a
+          href="https://mcmegufmg.github.io/website/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-logo-link"
+          title="MCMEG — Monte Carlo Modelling Expert Group (UFMG)"
+        >
+          <img
+            id="mcmeg-footer-logo"
+            src="imagens/mcmeg-inverso.png"
+            data-dark-src="imagens/mcmeg-inverso.png"
+            data-light-src="imagens/Imagem do ChatGPT 28 de nov. de 2026, 18_30_35.png"
+            alt="Logo MCMEG — Monte Carlo Modelling Expert Group"
+            class="footer-mcmeg-logo"
+          />
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js + OrbitControls + Z-Anatomy Geometry -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script src="models/z-anatomy-data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="wireframe-body.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
