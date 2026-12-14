@@ -129,7 +129,14 @@ window.I18N_DICTIONARY = {
     "form.demoSuccess": "Simulação concluída! Este formulário é apenas um exemplo visual — nenhum dado foi gravado ou enviado.",
 
     "footer.title": "Projeto TBI · Programa Pepe Mujica (CNPq)",
-    "footer.call": "Chamada Pública MCTI/CNPq Nº 02/2026<br />Faixa A - Redes Temáticas de Pesquisa Consolidadas"
+    "footer.call": "Chamada Pública MCTI/CNPq Nº 02/2026<br />Faixa A - Redes Temáticas de Pesquisa Consolidadas",
+
+    "a11y.title": "ACESSIBILIDADE",
+    "a11y.reset": "Resetar",
+    "a11y.textSize": "Tamanho do Texto",
+    "a11y.highContrast": "Alto Contraste",
+    "a11y.highContrastDesc": "Bordas reforçadas e contraste máximo.",
+    "a11y.buttonLabel": "Ferramentas de acessibilidade"
   },
 
   es: {
@@ -259,7 +266,14 @@ window.I18N_DICTIONARY = {
     "form.demoSuccess": "¡Simulación completada! Este formulario es solo un ejemplo visual — no se guardó ni envió ningún dato.",
 
     "footer.title": "Proyecto TBI · Programa Pepe Mujica (CNPq)",
-    "footer.call": "Convocatoria Pública MCTI/CNPq Nº 02/2026<br />Franja A - Redes Temáticas de Investigación Consolidadas"
+    "footer.call": "Convocatoria Pública MCTI/CNPq Nº 02/2026<br />Franja A - Redes Temáticas de Investigación Consolidadas",
+
+    "a11y.title": "ACCESIBILIDAD",
+    "a11y.reset": "Restablecer",
+    "a11y.textSize": "Tamaño de Texto",
+    "a11y.highContrast": "Alto Contraste",
+    "a11y.highContrastDesc": "Bordes reforzados y contraste máximo.",
+    "a11y.buttonLabel": "Herramientas de accesibilidad"
   },
 
   en: {
@@ -389,6 +403,13 @@ window.I18N_DICTIONARY = {
     "form.demoSuccess": "Demo complete! This form is a visual example only — no data was saved or sent.",
 
     "footer.title": "TBI Project · Pepe Mujica Program (CNPq)",
-    "footer.call": "Public Call MCTI/CNPq Nº 02/2026<br />Track A - Consolidated Thematic Research Networks"
+    "footer.call": "Public Call MCTI/CNPq Nº 02/2026<br />Track A - Consolidated Thematic Research Networks",
+
+    "a11y.title": "ACCESSIBILITY",
+    "a11y.reset": "Reset",
+    "a11y.textSize": "Text Size",
+    "a11y.highContrast": "High Contrast",
+    "a11y.highContrastDesc": "Reinforced borders and maximum contrast.",
+    "a11y.buttonLabel": "Accessibility tools"
   }
 };

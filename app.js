@@ -171,13 +171,22 @@
     route: "inicio",
     countryFilter: "ALL",
     searchQuery: "",
-    formStep: 1
+    formStep: 1,
+    fontScale: 100,
+    highContrast: false
   };
 
   // DOM References
   const navLinksContainer = document.getElementById("nav-links");
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const themeToggleBtn = document.getElementById("theme-toggle");
+  const a11yControl = document.getElementById("a11y-control");
+  const a11yToggleBtn = document.getElementById("a11y-toggle");
+  const a11yPopover = document.getElementById("a11y-popover");
+  const a11yResetBtn = document.getElementById("a11y-reset");
+  const a11ySizeValue = document.getElementById("a11y-size-value");
+  const a11ySizeButtons = document.querySelectorAll(".a11y-size-btn");
+  const a11yContrastToggle = document.getElementById("a11y-contrast-toggle");
   const langButtons = document.querySelectorAll(".lang-btn");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const instSearchInput = document.getElementById("inst-search");
@@ -187,9 +196,7 @@
   const exampleForm = document.getElementById("example-experiment-form");
   const prevStepBtn = document.getElementById("prev-step");
   const nextStepBtn = document.getElementById("next-step");
-  const submitExampleBtn = document.getElementById("submit-example");
   const stepStatusEl = document.getElementById("step-status");
-  const demoToast = document.getElementById("demo-toast");
 
   function hasTranslation(key) {
     const dict = window.I18N_DICTIONARY?.[state.lang] || {};
@@ -281,6 +288,12 @@
       const key = el.getAttribute("data-i18n-placeholder");
       if (hasTranslation(key)) el.placeholder = t(key);
     });
+
+    if (a11yToggleBtn && hasTranslation("a11y.buttonLabel")) {
+      const label = t("a11y.buttonLabel");
+      a11yToggleBtn.setAttribute("aria-label", label);
+      a11yToggleBtn.setAttribute("title", label);
+    }
 
     renderInstitutions();
     updateStepperUI();
@@ -449,15 +462,8 @@
   }
 
   const baseForm = document.getElementById("example-base-form");
-  const baseDemoToast = document.getElementById("base-demo-toast");
   if (baseForm) {
-    baseForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (baseDemoToast) {
-        baseDemoToast.textContent = t("base.demoSuccess");
-        baseDemoToast.classList.remove("hidden");
-      }
-    });
+    baseForm.addEventListener("submit", (e) => e.preventDefault());
   }
 
   function updateStepperUI() {
@@ -477,7 +483,6 @@
 
     if (prevStepBtn) prevStepBtn.disabled = step === 1;
     if (nextStepBtn) nextStepBtn.classList.toggle("hidden", step === total);
-    if (submitExampleBtn) submitExampleBtn.classList.toggle("hidden", step !== total);
 
     if (stepStatusEl) {
       stepStatusEl.textContent = t("form.stepStatus")
@@ -505,12 +510,86 @@
   }
 
   if (exampleForm) {
-    exampleForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (demoToast) {
-        demoToast.textContent = t("form.demoSuccess");
-        demoToast.classList.remove("hidden");
+    exampleForm.addEventListener("submit", (e) => e.preventDefault());
+  }
+
+  // ------------------------------------------------------------------------
+  // Accessibility Menu (Text Size & High Contrast)
+  // ------------------------------------------------------------------------
+  const A11Y_STORAGE_KEY = "tbi-cnpq-a11y";
+
+  function saveAccessibilityPrefs() {
+    try {
+      localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify({
+        fontScale: state.fontScale,
+        highContrast: state.highContrast
+      }));
+    } catch (_) {
+      // Ignore storage failures in restricted contexts
+    }
+  }
+
+  function loadAccessibilityPrefs() {
+    try {
+      const raw = localStorage.getItem(A11Y_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if ([90, 100, 115, 130].includes(parsed?.fontScale)) {
+        state.fontScale = parsed.fontScale;
       }
+      state.highContrast = Boolean(parsed?.highContrast);
+    } catch (_) {
+      // Ignore malformed storage data
+    }
+  }
+
+  function applyAccessibility() {
+    document.documentElement.style.fontSize = `${state.fontScale}%`;
+    document.documentElement.setAttribute("data-contrast", state.highContrast ? "high" : "normal");
+
+    if (a11ySizeValue) a11ySizeValue.textContent = `${state.fontScale}%`;
+    a11ySizeButtons.forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.fontScale) === state.fontScale);
+    });
+    if (a11yContrastToggle) a11yContrastToggle.checked = state.highContrast;
+  }
+
+  function setA11yOpen(open) {
+    if (!a11yPopover || !a11yToggleBtn) return;
+    a11yPopover.classList.toggle("hidden", !open);
+    a11yToggleBtn.setAttribute("aria-expanded", String(open));
+  }
+
+  if (a11yToggleBtn && a11yPopover) {
+    a11yToggleBtn.addEventListener("click", () => {
+      setA11yOpen(a11yPopover.classList.contains("hidden"));
+    });
+  }
+
+  a11ySizeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const scale = Number(btn.dataset.fontScale);
+      if (!Number.isFinite(scale)) return;
+      state.fontScale = scale;
+      applyAccessibility();
+      saveAccessibilityPrefs();
+    });
+  });
+
+  if (a11yContrastToggle) {
+    a11yContrastToggle.addEventListener("change", () => {
+      state.highContrast = a11yContrastToggle.checked;
+      applyAccessibility();
+      saveAccessibilityPrefs();
+    });
+  }
+
+  if (a11yResetBtn) {
+    a11yResetBtn.addEventListener("click", () => {
+      state.fontScale = 100;
+      state.highContrast = false;
+      applyAccessibility();
+      saveAccessibilityPrefs();
     });
   }
 
@@ -544,15 +623,20 @@
     if (visitorsWidget && visitorsPopover?.classList.contains("is-open") && !visitorsWidget.contains(e.target)) {
       setVisitorsOpen(false);
     }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && visitorsPopover?.classList.contains("is-open")) {
-      setVisitorsOpen(false);
+    if (a11yControl && a11yPopover && !a11yPopover.classList.contains("hidden") && !a11yControl.contains(e.target)) {
+      setA11yOpen(false);
     }
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (visitorsPopover?.classList.contains("is-open")) setVisitorsOpen(false);
+    if (a11yPopover && !a11yPopover.classList.contains("hidden")) setA11yOpen(false);
+  });
+
   // Initialize
+  loadAccessibilityPrefs();
+  applyAccessibility();
   updateCountryCounts();
   applyTheme("dark");
   applyTranslations();
