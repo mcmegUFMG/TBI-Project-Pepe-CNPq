@@ -255,6 +255,10 @@
     mobileMenuBtn.addEventListener("click", () => {
       navLinksContainer.classList.toggle("open");
     });
+
+    navLinksContainer.querySelectorAll(".nav-link-external").forEach((link) => {
+      link.addEventListener("click", () => navLinksContainer.classList.remove("open"));
+    });
   }
 
   // Flag chips on Hero jump straight to Institutions filtered by that country

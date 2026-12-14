@@ -281,8 +281,65 @@ html[data-theme="light"] .brand-subtitle {
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
   font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.nav-link-external {
+  font-weight: 700;
+}
+
+.nav-link-gradient-text {
+  background: linear-gradient(135deg, #00a8e8 0%, #0284c7 45%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-link-external svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: #0284c7;
+}
+
+html[data-theme="light"] .nav-link-gradient-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #00d4ff 50%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="light"] .nav-link-external svg {
+  color: #38bdf8;
+}
+
+.nav-link-external:hover {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: rgba(14, 165, 233, 0.35);
+}
+
+html[data-theme="light"] .nav-link-external:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+html[data-contrast="high"] .nav-link-gradient-text {
+  background: none;
+  color: #0369a1;
+  -webkit-text-fill-color: #0369a1;
+}
+
+html[data-contrast="high"][data-theme="light"] .nav-link-gradient-text {
+  color: #38bdf8;
+  -webkit-text-fill-color: #38bdf8;
 }
 
 html[data-theme="light"] .nav-link {
@@ -2275,7 +2332,50 @@ html[data-theme="light"] .footer-link {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1220px) {
+  .nav-link {
+    padding: 7px 10px;
+    font-size: 0.85rem;
+  }
+}
+
 @media (max-width: 1080px) {
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 4vw 16px;
+    background: #eef4fb;
+    border-bottom: 1px solid rgba(10, 25, 48, 0.14);
+  }
+
+  html[data-theme="light"] .nav-links {
+    background: #061022;
+    border-bottom-color: rgba(56, 189, 248, 0.24);
+  }
+
+  html[data-contrast="high"] .nav-links {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+  }
+
+  html[data-contrast="high"][data-theme="light"] .nav-links {
+    background: #000000;
+    border-bottom: 2px solid #38bdf8;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
   .footer-inner {
     flex-direction: column;
     align-items: center;
@@ -2310,10 +2410,6 @@ html[data-theme="light"] .footer-link {
 }
 
 @media (max-width: 720px) {
-  .mobile-only {
-    display: inline-flex;
-  }
-
   /* Compact, non-overlapping mobile header */
   .nav-inner {
     height: 64px;
@@ -2378,25 +2474,7 @@ html[data-theme="light"] .footer-link {
   }
 
   .nav-links {
-    display: none;
-    position: absolute;
     top: 64px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px 4vw 16px;
-    background: #eef4fb;
-    border-bottom: 1px solid rgba(10, 25, 48, 0.14);
-  }
-
-  html[data-theme="light"] .nav-links {
-    background: #061022;
-    border-bottom-color: rgba(56, 189, 248, 0.24);
-  }
-
-  .nav-links.open {
-    display: flex;
   }
 
   /* Smaller mobile typography & centered Hero logo lockup */
