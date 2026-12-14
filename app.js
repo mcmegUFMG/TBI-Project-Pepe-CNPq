@@ -191,9 +191,14 @@
   const stepStatusEl = document.getElementById("step-status");
   const demoToast = document.getElementById("demo-toast");
 
+  function hasTranslation(key) {
+    const dict = window.I18N_DICTIONARY?.[state.lang] || {};
+    return dict[key] !== undefined || window.I18N_DICTIONARY?.pt?.[key] !== undefined;
+  }
+
   function t(key) {
-    const dict = window.I18N_DICTIONARY?.[state.lang] || window.I18N_DICTIONARY?.pt || {};
-    return dict[key] ?? key;
+    const dict = window.I18N_DICTIONARY?.[state.lang] || {};
+    return dict[key] ?? window.I18N_DICTIONARY?.pt?.[key] ?? key;
   }
 
   // ------------------------------------------------------------------------
@@ -263,6 +268,7 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
+      if (!hasTranslation(key)) return;
       const val = t(key);
       if (key === "hero.title" || key === "footer.call") {
         el.innerHTML = val;
@@ -272,7 +278,8 @@
     });
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-      el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (hasTranslation(key)) el.placeholder = t(key);
     });
 
     renderInstitutions();
@@ -292,8 +299,7 @@
   // ------------------------------------------------------------------------
   function getCountryLabel(code) {
     const key = `countries.${code}`;
-    const translated = t(key);
-    return translated !== key ? translated : (COUNTRY_META[code]?.name || code);
+    return hasTranslation(key) ? t(key) : (COUNTRY_META[code]?.name || code);
   }
 
   function updateCountryCounts() {
