@@ -426,7 +426,7 @@ html[data-theme="light"] .icon-btn[aria-expanded="true"] {
   width: min(310px, calc(100vw - 24px));
   padding: 14px 16px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(234, 179, 8, 0.52);
+  border: 1px solid rgba(56, 189, 248, 0.45);
   background: #081326;
   color: #f0f6ff;
   box-shadow: 0 22px 50px rgba(2, 6, 23, 0.65);
@@ -439,7 +439,7 @@ html[data-theme="light"] .icon-btn[aria-expanded="true"] {
   gap: 12px;
   padding-bottom: 10px;
   margin-bottom: 12px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
 }
 
 .a11y-popover-title {
@@ -456,19 +456,19 @@ html[data-theme="light"] .icon-btn[aria-expanded="true"] {
   padding: 2px 4px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #f59e0b;
+  color: #38bdf8;
   cursor: pointer;
 }
 
 .a11y-reset-btn:hover {
-  color: #fbbf24;
+  color: #7dd3fc;
   text-decoration: underline;
 }
 
 .a11y-section {
   padding-bottom: 14px;
   margin-bottom: 12px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
 }
 
 .a11y-size-head {
@@ -484,19 +484,19 @@ html[data-theme="light"] .icon-btn[aria-expanded="true"] {
 .a11y-size-value {
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  color: #cbd5e1;
+  color: #7dd3fc;
 }
 
 .a11y-size-group {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.28);
   background: #0c1a33;
 }
 
 .a11y-size-btn {
   border: none;
-  border-right: 1px solid rgba(148, 163, 184, 0.2);
+  border-right: 1px solid rgba(56, 189, 248, 0.2);
   background: transparent;
   color: #e2e8f0;
   font-family: var(--font-mono);
@@ -517,8 +517,8 @@ html[data-theme="light"] .icon-btn[aria-expanded="true"] {
 }
 
 .a11y-size-btn.active {
-  background: rgba(245, 158, 11, 0.14);
-  color: #fbbf24;
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
 }
 
 .a11y-toggle-row {
@@ -552,7 +552,7 @@ html[data-theme="light"] .icon-btn[aria-expanded="true"] {
   height: 17px;
   margin: 2px 0 0;
   flex-shrink: 0;
-  accent-color: #f59e0b;
+  accent-color: #38bdf8;
   cursor: pointer;
 }
 
@@ -604,12 +604,12 @@ html[data-contrast="high"] .field textarea {
 
 html[data-contrast="high"] .a11y-popover {
   border-width: 2px;
-  border-color: #facc15;
+  border-color: #38bdf8;
   background: #000000;
 }
 
 html[data-contrast="high"] :focus-visible {
-  outline: 2px solid #facc15 !important;
+  outline: 2px solid #38bdf8 !important;
   outline-offset: 2px;
 }
 
