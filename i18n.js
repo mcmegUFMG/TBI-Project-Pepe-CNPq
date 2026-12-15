@@ -130,6 +130,10 @@ window.I18N_DICTIONARY = {
 
     "footer.title": "Projeto TBI · Programa Pepe Mujica (CNPq)",
     "footer.call": "Chamada Pública MCTI/CNPq Nº 02/2026<br />Faixa A - Redes Temáticas de Pesquisa Consolidadas",
+    "footer.visitors": "Visitantes",
+    "footer.visitorsTitle": "VISITANTES",
+    "footer.visitorsDialog": "Contador de visitantes",
+    "footer.visitorsMinimize": "Minimizar",
 
     "a11y.title": "ACESSIBILIDADE",
     "a11y.reset": "Resetar",
@@ -267,6 +271,10 @@ window.I18N_DICTIONARY = {
 
     "footer.title": "Proyecto TBI · Programa Pepe Mujica (CNPq)",
     "footer.call": "Convocatoria Pública MCTI/CNPq Nº 02/2026<br />Franja A - Redes Temáticas de Investigación Consolidadas",
+    "footer.visitors": "Visitantes",
+    "footer.visitorsTitle": "VISITANTES",
+    "footer.visitorsDialog": "Contador de visitantes",
+    "footer.visitorsMinimize": "Minimizar",
 
     "a11y.title": "ACCESIBILIDAD",
     "a11y.reset": "Restablecer",
@@ -404,6 +412,10 @@ window.I18N_DICTIONARY = {
 
     "footer.title": "TBI Project · Pepe Mujica Program (CNPq)",
     "footer.call": "Public Call MCTI/CNPq Nº 02/2026<br />Track A - Consolidated Thematic Research Networks",
+    "footer.visitors": "Visitors",
+    "footer.visitorsTitle": "VISITORS",
+    "footer.visitorsDialog": "Visitor counter",
+    "footer.visitorsMinimize": "Minimize",
 
     "a11y.title": "ACCESSIBILITY",
     "a11y.reset": "Reset",

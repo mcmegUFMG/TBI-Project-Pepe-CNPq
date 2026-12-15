@@ -191,6 +191,10 @@
   const filterButtons = document.querySelectorAll(".filter-btn");
   const instSearchInput = document.getElementById("inst-search");
   const institutionsGrid = document.getElementById("institutions-grid");
+  const visitorsToggleBtn = document.getElementById("visitors-toggle-btn");
+  const visitorsMinBtn = document.getElementById("visitors-minimize-btn");
+  const visitorsPopover = document.getElementById("visitors-popover");
+  const visitorsWidget = document.getElementById("visitors-widget");
 
   // Example Form DOM
   const exampleForm = document.getElementById("example-experiment-form");
@@ -297,6 +301,16 @@
       const label = t("a11y.buttonLabel");
       a11yToggleBtn.setAttribute("aria-label", label);
       a11yToggleBtn.setAttribute("title", label);
+    }
+
+    if (visitorsPopover && hasTranslation("footer.visitorsDialog")) {
+      visitorsPopover.setAttribute("aria-label", t("footer.visitorsDialog"));
+    }
+
+    if (visitorsMinBtn && hasTranslation("footer.visitorsMinimize")) {
+      const minLabel = t("footer.visitorsMinimize");
+      visitorsMinBtn.setAttribute("title", minLabel);
+      visitorsMinBtn.setAttribute("aria-label", minLabel);
     }
 
     renderInstitutions();
@@ -600,11 +614,6 @@
   // ------------------------------------------------------------------------
   // Footer Visitors Widget (Flag Counter)
   // ------------------------------------------------------------------------
-  const visitorsToggleBtn = document.getElementById("visitors-toggle-btn");
-  const visitorsMinBtn = document.getElementById("visitors-minimize-btn");
-  const visitorsPopover = document.getElementById("visitors-popover");
-  const visitorsWidget = document.getElementById("visitors-widget");
-
   function setVisitorsOpen(open) {
     if (!visitorsPopover || !visitorsToggleBtn) return;
     visitorsPopover.classList.toggle("is-open", open);
