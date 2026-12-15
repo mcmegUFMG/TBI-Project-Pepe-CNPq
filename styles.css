@@ -232,6 +232,7 @@ html[data-theme="light"] .navbar {
   gap: 12px;
   text-decoration: none;
   color: inherit;
+  flex-shrink: 0;
   min-width: 0;
 }
 
@@ -270,14 +271,14 @@ html[data-theme="light"] .brand-subtitle {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .nav-link {
   border: 1px solid transparent;
   background: transparent;
   color: #334e73;
-  padding: 8px 14px;
+  padding: 8px 11px;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
   font-weight: 600;
